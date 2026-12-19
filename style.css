@@ -1,6 +1,6 @@
 /* Human Connect — feuille de style unique.
    Direction artistique « Le fil conducteur » : mise en page éditoriale, angles droits, filets fins,
-   grands aplats Forêt, Dune et Or, et un fil d’or qui relie les chapitres de chaque page.
+   grands aplats Forêt et Dune, accents Or, et un fil d’or qui relie les chapitres de chaque page.
    Charte : Forêt #1F4D46 · Sauge #6B8F7B · Dune #E7D9C1 · Or doux #D4A657 · Brume #7E97A6
    Polices Montserrat (titres) et Lato (textes), hébergées sur le site : aucun appel à un service tiers. */
 @font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url('fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
@@ -225,12 +225,12 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
 .offre ul { list-style: none; margin: 0; padding: 0; }
 .offre li { position: relative; padding: 7px 0 7px 24px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
 .offre li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 12px; height: 1px; background: var(--or-texte); }
-.formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--filet-clair-fort); }
+.formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--filet-fort); }
 .formats > div { padding: 28px 24px 4px 0; }
-.formats > div + div { padding-left: 24px; border-left: 1px solid var(--filet-clair); }
-.f-num { display: block; margin-bottom: 20px; font: 600 .72rem/1 var(--titre); letter-spacing: .2em; color: var(--clair); }
+.formats > div + div { padding-left: 24px; border-left: 1px solid var(--filet); }
+.f-num { display: block; margin-bottom: 20px; font: 600 .72rem/1 var(--titre); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); }
 .formats h3 { font-size: 1.25rem; }
-.formats p { margin: 0; font-size: .98rem; }
+.formats p { margin: 0; font-size: .98rem; color: var(--ink-2); }
 
 /* À propos */
 .portrait { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
@@ -295,16 +295,19 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
 .cr .etiquette { margin-bottom: 6px; color: var(--muted); }
 .cr-pied p:last-child { margin: 0; font: 600 1rem/1.45 var(--titre); color: var(--foret); }
 
-/* Appel final : aplat Or, point d’arrivée du fil */
-.appel { position: relative; padding: clamp(72px, 10vw, 136px) 0; background: var(--grain), var(--or); color: var(--ink); }
-.appel::before { content: ''; position: absolute; top: -8px; left: var(--fil-x); width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: var(--foret); }
+/* Appel final : aplat Forêt et bouton Or, point d’arrivée du fil */
+.appel { position: relative; padding: clamp(72px, 10vw, 136px) 0; background: var(--grain), var(--foret); color: var(--clair); }
+.appel::before { content: ''; position: absolute; top: -8px; left: var(--fil-x); width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: var(--or); }
 .appel > .wrap { padding-left: calc(var(--pad) + var(--retrait)); }
-.appel .etiquette { color: var(--ink); }
-.appel h2 { max-width: 15ch; font-size: clamp(2.5rem, 6.2vw, 5.8rem); line-height: .95; letter-spacing: -.05em; color: var(--ink); }
-.appel-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid rgba(29, 46, 43, .45); }
-.appel-bas p { max-width: 44ch; margin: 0; font-size: 1.12rem; color: var(--ink); }
-.appel .btn::before { background: var(--ink); }
-.appel .btn:hover, .appel .btn:focus-visible { color: var(--papier) !important; }
+.appel .etiquette { color: var(--clair); }
+.appel h2 { max-width: 15ch; font-size: clamp(2.5rem, 6.2vw, 5.8rem); line-height: .95; letter-spacing: -.05em; color: var(--papier); }
+.appel h2 em { color: var(--or); }
+.appel-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--filet-clair-fort); }
+.appel-bas p { max-width: 44ch; margin: 0; font-size: 1.12rem; color: var(--clair); }
+.appel .btn { background: var(--or); color: var(--ink) !important; }
+.appel .btn::before { background: var(--papier); }
+.appel .btn:hover, .appel .btn:focus-visible { color: var(--ink) !important; }
+.appel :focus-visible, .fond-foret :focus-visible, .aplat-foret :focus-visible, .footer :focus-visible { outline-color: var(--or); }
 
 /* Pied de page : grande signature typographique */
 .footer { overflow: hidden; padding-top: clamp(56px, 7vw, 88px); background: var(--grain), var(--foret-2); color: var(--clair); }
@@ -324,7 +327,7 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
   .valeurs, .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .valeurs li:nth-child(odd), .formats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .valeurs li:nth-child(n+3) { border-top: 1px solid var(--filet); }
-  .formats > div:nth-child(n+3) { border-top: 1px solid var(--filet-clair); }
+  .formats > div:nth-child(n+3) { border-top: 1px solid var(--filet); }
 }
 @media (max-width: 960px) {
   .chap-grille { grid-template-columns: 1fr; }
@@ -363,7 +366,7 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
   .chiffres > div + div, .atouts li:nth-child(even), .valeurs li + li, .formats > div + div, .sommaire a + a { padding-left: 0; border-left: 0; }
   .feuille li::after { left: 0; right: 0; }
   .feuille li + li, .chiffres > div + div, .valeurs li + li, .sommaire a + a { border-top: 1px solid var(--filet); }
-  .formats > div + div { border-top: 1px solid var(--filet-clair); }
+  .formats > div + div { border-top: 1px solid var(--filet); }
   .offre { grid-template-columns: 1fr; gap: 6px; }
   .offre .num { font-size: 2.6rem; }
   .citation { padding-left: 52px; }
