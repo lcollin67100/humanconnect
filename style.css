@@ -179,8 +179,9 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
 .citation::before { content: '«'; position: absolute; left: 0; top: -.2em; font: 700 clamp(5rem, 10vw, 9rem)/1 var(--titre); color: var(--or); }
 .citation blockquote { margin: 0; }
 .citation blockquote p { max-width: 28ch; margin: 0 0 22px; font: 600 clamp(1.5rem, 2.8vw, 2.5rem)/1.22 var(--titre); letter-spacing: -.03em; color: var(--foret); }
-.citation figcaption { font: 600 .72rem/1.5 var(--titre); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
-.citation figcaption::before { content: ''; display: inline-block; width: 28px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--ink-2); }
+.citation figcaption { display: flex; align-items: center; gap: 18px; font: 600 .72rem/1.5 var(--titre); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.citation figcaption img { flex: none; width: 56px; height: 70px; object-fit: cover; box-shadow: 6px 6px 0 -1px var(--papier), 6px 6px 0 0 var(--or); }
+.citation figcaption b { display: block; margin-bottom: 2px; font-size: .98rem; letter-spacing: -.01em; text-transform: none; color: var(--foret); }
 .atouts { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid var(--filet-fort); }
 .atouts li { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--filet); }
 .atouts li:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--filet); }
@@ -234,8 +235,8 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
 
 /* À propos */
 .portrait { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
-.visuel { display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: 14px; background: var(--grain), var(--dune); box-shadow: 14px 14px 0 -1px var(--papier), 14px 14px 0 0 var(--or); }
-.visuel img { width: 56%; height: auto; }
+.visuel { margin-bottom: 14px; background: var(--dune); box-shadow: 14px 14px 0 -1px var(--papier), 14px 14px 0 0 var(--or); }
+.visuel img { width: 100%; height: auto; }
 .role { margin: -4px 0 24px; font: 600 .74rem/1.6 var(--titre); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; }
 .tags li { padding: 9px 12px; border: 1px solid rgba(31, 77, 70, .35); font: 600 .66rem/1 var(--titre); letter-spacing: .14em; text-transform: uppercase; color: var(--foret); }
