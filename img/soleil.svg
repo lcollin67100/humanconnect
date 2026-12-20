@@ -1,1 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" width="620" height="620"><defs><radialGradient id="d"><stop offset="0" stop-color="#6b8f7b" stop-opacity=".16"/><stop offset="1" stop-color="#6b8f7b" stop-opacity=".38"/></radialGradient></defs><circle cx="310" cy="310" r="260" fill="url(#d)"/><path d="M51.9 161L310 118L568.1 161M310 12V118" fill="none" stroke="#1f4d46" stroke-opacity=".5" stroke-width="1.4"/><path d="M30 411.9A298 298 0 1 1 590 411.9" fill="none" stroke="#d4a657" stroke-width="3"/><circle cx="310" cy="118" r="17" fill="none" stroke="#d4a657" stroke-width="1.4"/><circle cx="310" cy="118" r="9" fill="#d4a657"/><circle cx="51.9" cy="161" r="12" fill="#1f4d46"/><circle cx="310" cy="12" r="12" fill="#7e97a6"/><circle cx="568.1" cy="161" r="12" fill="#6b8f7b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" width="620" height="620">
+<defs>
+<radialGradient id="d"><stop offset="0" stop-color="#6b8f7b" stop-opacity=".16"/><stop offset="1" stop-color="#6b8f7b" stop-opacity=".38"/></radialGradient>
+<filter id="flou" filterUnits="userSpaceOnUse" x="-40" y="-40" width="700" height="700"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<style>
+/* « Un anneau pour les lier » : l'anneau d'or se trace comme une inscription qui s'embrase et trouve les trois perles,
+   le soleil s'allume, puis des fils partent du soleil et lient les perles une à une ; ensuite, un reflet d'or fait
+   lentement le tour de l'anneau. Pour qui préfère moins d'animation, le dessin reste fixe dans son état final. */
+.tete,.reflet,.lueur,.halo,.onde,.etin{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.anneau{stroke-dasharray:1 2;animation:tracer 1.5s linear .35s both}
+.tete{stroke-dasharray:.045 2;animation:tete 1.5s linear .35s both}
+.lueur{animation:lueur 1.3s ease-out 1.75s both}
+.perle,.coeur,.onde{transform-box:fill-box;transform-origin:center}
+.perle{animation:trouver .5s cubic-bezier(.3,1.6,.5,1) both}
+.p1{animation-delay:.62s}.p2{animation-delay:1.03s}.p3{animation-delay:1.44s}
+.coeur{animation:coeur .7s ease-out 1.8s both}
+.cerne{stroke-dasharray:107 220;animation:cerner .6s ease-out 1.9s both}
+.halo{animation:lueur 1.1s ease-out 1.85s both}
+.fil{stroke-dasharray:1 2;animation:tracer .5s ease-out both}
+.etin{stroke-dasharray:.14 2;animation:etincelle .5s ease-out both}
+.f1{animation-delay:2.3s}.f2{animation-delay:2.7s}.f3{animation-delay:3.1s}
+.onde{animation:onde .8s ease-out forwards}
+.o1{animation-delay:2.75s}.o2{animation-delay:3.15s}.o3{animation-delay:3.55s}
+.reflet{stroke-dasharray:.05 2;animation:reflet 12s linear 5s infinite}
+}
+@keyframes tracer{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tete{0%{stroke-dashoffset:.045;opacity:0}5%,92%{opacity:1}100%{stroke-dashoffset:-.955;opacity:0}}
+@keyframes lueur{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+@keyframes trouver{from{opacity:0;transform:scale(.2)}}
+@keyframes coeur{0%{opacity:.35}45%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:scale(1)}}
+@keyframes cerner{from{stroke-dashoffset:107}to{stroke-dashoffset:0}}
+@keyframes etincelle{0%{stroke-dashoffset:.14;opacity:0}12%,80%{opacity:1}100%{stroke-dashoffset:-.86;opacity:0}}
+@keyframes onde{0%{opacity:.9;transform:scale(1);stroke-width:2}100%{opacity:0;transform:scale(2.6);stroke-width:.5}}
+@keyframes reflet{0%{stroke-dashoffset:.05;opacity:0}2%,28%{opacity:1}30%,100%{stroke-dashoffset:-1;opacity:0}}
+</style>
+<circle cx="310" cy="310" r="260" fill="url(#d)"/>
+<g fill="none" stroke="#1f4d46" stroke-opacity=".5" stroke-width="1.4">
+<path class="fil f1" pathLength="1" d="M310 118L51.9 161"/>
+<path class="fil f2" pathLength="1" d="M310 118V12"/>
+<path class="fil f3" pathLength="1" d="M310 118L568.1 161"/>
+</g>
+<g fill="none" stroke-linecap="round">
+<path class="etin f1" pathLength="1" d="M310 118L51.9 161" stroke="#e0ac3e" stroke-width="8" filter="url(#flou)"/>
+<path class="etin f1" pathLength="1" d="M310 118L51.9 161" stroke="#fff6dc" stroke-width="2"/>
+<path class="etin f2" pathLength="1" d="M310 118V12" stroke="#e0ac3e" stroke-width="8" filter="url(#flou)"/>
+<path class="etin f2" pathLength="1" d="M310 118V12" stroke="#fff6dc" stroke-width="2"/>
+<path class="etin f3" pathLength="1" d="M310 118L568.1 161" stroke="#e0ac3e" stroke-width="8" filter="url(#flou)"/>
+<path class="etin f3" pathLength="1" d="M310 118L568.1 161" stroke="#fff6dc" stroke-width="2"/>
+</g>
+<g fill="none">
+<path class="lueur" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#d4a657" stroke-width="10" filter="url(#flou)"/>
+<path class="anneau" pathLength="1" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#d4a657" stroke-width="3"/>
+<path class="tete" pathLength="1" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#eab243" stroke-width="12" stroke-linecap="round" filter="url(#flou)"/>
+<path class="tete" pathLength="1" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+<path class="reflet" pathLength="1" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#e0ac3e" stroke-width="9" stroke-linecap="round" filter="url(#flou)"/>
+<path class="reflet" pathLength="1" d="M30 411.9A298 298 0 1 1 590 411.9" stroke="#fff6dc" stroke-width="2" stroke-linecap="round"/>
+</g>
+<circle class="halo" cx="310" cy="118" r="16" fill="#e0ac3e" filter="url(#flou)"/>
+<circle class="cerne" cx="310" cy="118" r="17" fill="none" stroke="#d4a657" stroke-width="1.4"/>
+<circle class="coeur" cx="310" cy="118" r="9" fill="#d4a657"/>
+<g fill="none" stroke="#d4a657" stroke-width="2">
+<circle class="onde o1" cx="51.9" cy="161" r="12"/>
+<circle class="onde o2" cx="310" cy="12" r="12"/>
+<circle class="onde o3" cx="568.1" cy="161" r="12"/>
+</g>
+<circle class="perle p1" cx="51.9" cy="161" r="12" fill="#1f4d46"/>
+<circle class="perle p2" cx="310" cy="12" r="12" fill="#7e97a6"/>
+<circle class="perle p3" cx="568.1" cy="161" r="12" fill="#6b8f7b"/>
+</svg>

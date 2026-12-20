@@ -3,6 +3,7 @@
    – Une fois par page, une constellation se lève sur la ligne d'horizon (bas du haut de page) : un disque vert sauge
      en filigrane, l'arc d'or et trois perles, la direction, les équipes informatiques et le terrain, reliées au petit
      soleil central (Human Connect fait le lien). Version du soir sur fond Forêt dans l'appel final.
+     Mouvement « Un anneau pour les lier » (20/12/2026) : l'anneau se trace et trouve les perles, puis le soleil les lie.
    – La même constellation en miniature devant chaque intertitre ; des perles pour les listes, les étapes et les formats.
    – Angles droits, filets fins, aplats Papier, Dune et Forêt ; casse normale partout, titres d'une seule couleur.
    Charte : Forêt #1F4D46 · Sauge #6B8F7B · Dune #E7D9C1 · Or doux #D4A657 · Brume #7E97A6
@@ -354,16 +355,18 @@ h2 + .offre { margin-top: 26px; border-top-color: var(--filet-fort); }
   .pied > div:first-child { grid-column: auto; }
 }
 
-/* Le soleil se lève à l'ouverture de l'accueil (sans gêner ceux qui préfèrent moins d'animation) */
+/* Le soleil se lève à l'ouverture de l'accueil (sans gêner ceux qui préfèrent moins d'animation).
+   Le dessin s'anime lui-même (img/soleil.svg, « Un anneau pour les lier ») : chaque intitulé paraît quand l'anneau
+   atteint sa perle, et la légende quand le soleil a lié les trois. */
 @keyframes lever { from { transform: translateY(48px); opacity: 0; } }
 @keyframes paraitre { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .soleil img { animation: lever 1.3s var(--ease) both; }
   .trio li, .soleil figcaption { animation: paraitre .7s ease both; }
-  .trio .t-gauche { animation-delay: .7s; }
-  .trio .t-haut { animation-delay: .85s; }
-  .trio .t-droite { animation-delay: 1s; }
-  .soleil figcaption { animation-delay: 1.2s; }
+  .trio .t-gauche { animation-delay: .65s; }
+  .trio .t-haut { animation-delay: 1.05s; }
+  .trio .t-droite { animation-delay: 1.45s; }
+  .soleil figcaption { animation: paraitre .8s ease 3.6s both; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
