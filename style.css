@@ -66,6 +66,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* Intertitres : le petit arc à trois perles, puis le nom de la partie */
 .etiquette { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 700 .95rem/1.4 var(--titre); letter-spacing: -.005em; color: var(--or-texte); }
 .etiquette::before { content: ''; flex: none; width: 36px; height: 20px; background: var(--glyphe) no-repeat center / contain; }
+.insecable { white-space: nowrap; }
 .libelle { margin: 0 0 6px; font: 700 .9rem/1.4 var(--titre); letter-spacing: -.005em; color: var(--or-texte); }
 
 /* En-tête */
