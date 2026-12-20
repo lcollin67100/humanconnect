@@ -224,12 +224,11 @@ h2 + .offre { margin-top: 26px; border-top-color: var(--filet-fort); }
 .formats h3, .valeurs h3 { font-size: 1.08rem; }
 .formats p, .valeurs p { margin: 0; font-size: .94rem; color: var(--ink-2); }
 
-/* À propos : le portrait devant un soleil levant */
+/* À propos : le portrait en médaillon rond sous l'arc d'or du logo, comme le médaillon de l'accueil */
 .portrait { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
-.visuel { position: relative; isolation: isolate; margin: 44px 44px 0 0; }
-.visuel img { width: 100%; height: auto; }
-.visuel::before { content: ''; position: absolute; z-index: -1; top: -30px; right: -30px; width: 72%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(107, 143, 123, .16), rgba(107, 143, 123, .38)); }
-.visuel::after { content: ''; position: absolute; z-index: -1; top: -46px; right: -46px; width: calc(72% + 32px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--or); }
+.visuel { position: relative; margin: 18px; aspect-ratio: 1; }
+.visuel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: 50%; }
+.visuel::before { content: ''; position: absolute; inset: -14px; border: 2px solid transparent; border-top-color: var(--or); border-right-color: var(--or); border-radius: 50%; transform: rotate(-45deg); pointer-events: none; }
 .role { margin: -4px 0 20px; font: 700 .95rem/1.5 var(--titre); letter-spacing: -.005em; color: var(--or-texte); }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
 .tags li { padding: 8px 12px; border: 1px solid rgba(31, 77, 70, .35); font: 600 .82rem/1 var(--titre); letter-spacing: -.005em; color: var(--foret); }
