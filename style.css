@@ -375,3 +375,34 @@ h2 + .offre { margin-top: 26px; border-top-color: var(--filet-fort); }
   .attente .hero-texte { margin-block: auto; padding: 40px 0; }
   .attente .soleil { --d: min(620px, 100%, max(320px, calc((100svh - 89px) * .55))); margin-top: 56px; }
 }
+
+/* Les trois thèmes en piliers (piste C, 22/12/2026) : chacun prend la couleur de sa perle et l'anneau se lève de
+   leur ligne ; leur nom paraît quand l'anneau atteint la perle correspondante. Texte clair sur chaque couleur,
+   contraste d'au moins 4,9:1 (brume assombrie pour le pilier du milieu). */
+/* La page remplit l'écran quelle que soit la hauteur de l'en-tête (plus basse sur téléphone) : les piliers touchent le bas. */
+body.attente { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.attente main { flex: 1; display: flex; flex-direction: column; }
+.attente .hero.sol-bas { flex: 1; display: flex; flex-direction: column; min-height: 560px; }
+.attente .hero.sol-bas > .wrap { flex: 1; width: 100%; min-height: 0; }
+.piliers { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.piliers li { padding: clamp(20px, 2.4vw, 30px) var(--pad) clamp(22px, 2.6vw, 32px); color: var(--papier); }
+.piliers b { display: block; font: 700 clamp(1rem, 1.3vw, 1.2rem)/1.25 var(--titre); letter-spacing: -.02em; }
+.piliers span { display: block; margin-top: 4px; font-size: .95rem; }
+.p-direction { background: var(--foret); }
+.p-equipes { background: #4f6878; }
+.p-terrain { background: var(--sauge-fonce); }
+@media (prefers-reduced-motion: no-preference) {
+  .piliers li > * { animation: paraitre .7s ease both; }
+  .piliers .p-direction > * { animation-delay: .65s; }
+  .piliers .p-equipes > * { animation-delay: 1.05s; }
+  .piliers .p-terrain > * { animation-delay: 1.45s; }
+}
+@media (max-width: 1100px) {
+  /* Sur tablette et téléphone, l'anneau tient entre la maxime et les piliers */
+  .attente .sol-bas .soleil { --d: min(620px, 100%, max(320px, calc((100svh - 190px) * .55))); margin-top: 32px; }
+}
+@media (max-width: 700px) {
+  .piliers li { padding: 16px 12px 18px; }
+  .piliers b { font-size: .9rem; }
+  .piliers span { display: none; }
+}
