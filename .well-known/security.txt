@@ -1,5 +1,0 @@
-# Signaler une vulnérabilité concernant humanconnect.info (RFC 9116)
-Contact: mailto:leo.collin@humanconnect.info
-Expires: 2027-12-18T23:00:00.000Z
-Preferred-Languages: fr, en
-Canonical: https://humanconnect.info/.well-known/security.txt

@@ -357,3 +357,21 @@ h2 + .offre { margin-top: 26px; border-top-color: var(--filet-fort); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Page d'attente (22/12/2026, activité pas encore lancée) : le logo, l'anneau qui se lève sur l'horizon, « Incoming »
+   et une maxime. Le haut de page remplit l'écran, sans défilement ; « Incoming » s'annonce par une perle d'or qui émet
+   des ondes, comme les perles de l'anneau. */
+.attente .hero { border-bottom: 0; }
+.attente .hero .wrap { min-height: max(560px, calc(100vh - 89px)); min-height: max(560px, calc(100svh - 89px)); }
+.attente .hero .lead { margin: 0; }
+.signal::before { width: 10px; height: 10px; margin: 0 4px; border-radius: 50%; background: var(--or); }
+@keyframes signal { from { box-shadow: 0 0 0 0 rgba(212, 166, 87, .7); } to { box-shadow: 0 0 0 12px rgba(212, 166, 87, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .signal::before { animation: signal 2.4s ease-out infinite; }
+}
+@media (max-width: 1100px) {
+  /* Sur tablette et téléphone, la maxime se place à mi-hauteur entre le logo et l'anneau */
+  .attente .hero .wrap { display: flex; flex-direction: column; align-items: stretch; }
+  .attente .hero-texte { margin-block: auto; padding: 40px 0; }
+  .attente .soleil { --d: min(620px, 100%, max(320px, calc((100svh - 89px) * .55))); margin-top: 56px; }
+}
